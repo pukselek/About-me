@@ -3,9 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
         <title>About Me</title>
-
         <link rel="stylesheet" href="style.css">
     </head>
     <script>
@@ -26,16 +24,24 @@
             }
         });
     </script>
-    <body> 
+    <body>
         <div id="loading">
             <label>Loading Website!</label>
         </div>
-        <header><div></div></header>
+        <header><div class="headerBG">
+            <button id="AlertButton">!</button>
+            <script>
+                const alertButton = document.getElementById("AlertButton");
+                alertButton.addEventListener("click", () => {
+                    window.alert("Intereted of this button?")
+                })
+            </script>
+        </div></header>
         <main>
             <div class="main-bio">
                 <div class="main-icon">
-                    <img src="images/chibi_pfp.png" alt="picture">
-                    <label>MY WEBSITE</label>
+                    <img src="https://github.com/pukselek.png" alt="Picture" />
+                    <!-- <label><u><em>MY WEBSITE</em></u></label> -->
                 </div>
                 <div class="buttons-list">
                     <label>
@@ -52,60 +58,136 @@
                     </label>
                 </div>
             </div>
-
-            <h2>WHO AM I?</h2>
-
-            <div class="informations">
-                <div class="about">
-                    <label>HI I'm Villerne!</label>
+            <div id="IDK">
+                <div class="informations">
+                    <div class="about">
+                        <label><em>HI I'm Villerne!</em></label>
+                    </div>
+                    <div class="message">
+                        <ul>
+                            <li>
+                                <p>
+                                    I'm a developer from Poland who makes indie games in Godot and Roblox Studio, and also simple websites and some trinkets
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    I'm also an artist creating 2D art for games, and in my free time, I'm learning animation
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Programming languages i know:
+                                    <ul class="list">
+                                        <em><li>LUA</li></em>
+                                        <em><li>LUAU</li></em>
+                                        <em><li>PYTHON</li></em>
+                                        <em><li>GDScript</li></em>
+                                        <em><li>C++</li></em>
+                                        <em><li>C</li></em>
+                                        <em><li>C#</li></em>
+                                        <em><li>TYPESCRIPT</li></em>
+                                        <em><li>JAVASCRIPT</li></em>
+                                    </ul>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Other languages
+                                    <ul class="list">
+                                        <li>HTML I CSS</li>
+                                    </ul>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Programming languages I'm learning
+                                    <ul class="list">
+                                        <li>RUST</li>
+                                    </ul>
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="message">
-                    <ul>
-                        <li>
-                            <p>
-                                I'm a developer from Poland who makes indie games in Godot and Roblox Studio, and also simple websites and some trinkets
-                            </p>
-                        </li>
-                        <li>
-                            <p>
-                                I'm also an artist creating 2D art for games, and in my free time, I'm learning animation
-                            </p>
-                        </li>
-                        <li>
-                            <p>
-                                Programming languages i know:
-                                <ul class="list">
-                                    <li>LUA</li>
-                                    <li>LUAU</li>
-                                    <li>PYTHON</li>
-                                    <li>GDScript</li>
-                                    <li>C++</li>
-                                    <li>C</li>
-                                    <li>C#</li>
-                                    <li>TYPESCRIPT</li>
-                                    <li>JAVASCRIPT</li>
-                                </ul>
-                            </p>
-                        </li>
-                        <li>
-                            <p>
-                                Other languages
-                                <ul class="list">
-                                    <li>HTML I CSS</li>
-                                </ul>
-                            </p>
-                        </li>
-                        <li>
-                            <p>
-                                Programming languages I'm learning
-                                <ul class="list">
-                                    <li>RUST</li>
-                                </ul>
-                            </p>
-                        </li>
-                    </ul>
+
+                <div class="download-panel">
+                    <div class="TopBar">
+                        <label>MY PROJECTS</label>
+                    </div>
+                    <script>
+                        var repositoriesList = [
+                            {
+                                Name: "DistanceCalculator", 
+                                Repo: "https://github.com/pukselek/DistanceCalculator/archive/refs/heads/main.zip"
+                            },
+                            {
+                                Name: "Bubble-Sort", 
+                                Repo: "https://github.com/pukselek/BubbleSort/archive/refs/heads/main.zip"
+                            }
+                        ]
+                        const downloadPanel1 = document.querySelector(".download-panel");
+                        for(let i=0; i<repositoriesList.length; i++){
+                            const item = repositoriesList[i];
+
+                            const projectBG = document.createElement("div");
+                            projectBG.className = "projectBG"
+
+                            const label = document.createElement("h3");
+                            label.innerText = item.Name;
+
+                            const creatorLabel = document.createElement("h4");
+                            creatorLabel.innerText = "@pukselek";
+
+                            const downloadButton = document.createElement("button");
+                            downloadButton.addEventListener("click", () => {
+                                window.open(item.Repo, "_blank", "noopener,noreferrer");
+                            });
+                            downloadButton.innerText = "DOWNLOAD";
+
+                            projectBG.append(label, creatorLabel, downloadButton);
+                            downloadPanel1.append(projectBG);
+                        }
+                    </script>
+                </div>
+
+                <div class="download-panel2">
+                    <div class="TopBar">
+                        <label>GAMES PROJECTS</label>
+                    </div>
+                    <script>
+                        var repositoriesList = [
+                            {
+                                Name: "RAYLIB-Platformer-2D", 
+                                Repo: "https://github.com/pukselek/RAYLIB-Platformer-2D/archive/refs/heads/main.zip"
+                            }
+                        ]
+                        const downloadPanel2 = document.querySelector(".download-panel2");
+                        for(let i=0; i<repositoriesList.length; i++){
+                            const projectBG = document.createElement("div");
+                            projectBG.className = "projectBG"
+
+                            const label = document.createElement("h3");
+                            label.innerText = repositoriesList[i].Name;
+
+                            const creatorLabel = document.createElement("h4");
+                            creatorLabel.innerText = "@pukselek";
+
+                            const downloadButton = document.createElement("button");
+                            downloadButton.addEventListener("click", () => {
+                                window.open(repositoriesList[i].Repo, "_blank", "noopener,noreferrer");
+                            });
+                            downloadButton.innerText = "DOWNLOAD";
+
+                            projectBG.append(label, creatorLabel, downloadButton);
+                            downloadPanel2.append(projectBG);
+                        }
+                    </script>
                 </div>
             </div>
         </main>
+        <footer><div>
+            <label>&copy; Pukselek</label>
+        </div></footer>
     </body>
 </html>

@@ -1,64 +1,109 @@
 @font-face {
     font-family: 'ShadowsIntoLight';
-    src: url("fonts/ShadowsIntoLight-Regular.ttf") format('truetype');
+    src: url("fonts/Aldrich-Regular.ttf") format('truetype');
 }
 
 @font-face {
     font-family: 'Dosis';
-    src: url("fonts/Dosis-VariableFont_wght.ttf") format('truetype');
+    src: url("fonts/Aldrich-Regular.ttf") format('truetype');
 }
 
 * {
-    font-family: 'ShadowsIntoLight', cursive, sans-serif;    
+    font-family: 'ShadowsIntoLight', cursive, sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    cursor: url("/images/cursorImage2.svg") 4 3, pointer;
 }
 
 body {
+    position: relative;
     min-height: 100vh;
-    background-image: 
-        linear-gradient(
-            to bottom, 
-            rgba(206, 89, 165, 0.45) 0%,   
-            rgba(0, 0, 0, 0) 50%,
-            rgb(0, 0, 0) 100%      
-        ),
-        url("images/background.png");
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    margin: 0;
+    background-color: #0b0b0b;
 
-    cursor: url("images/cursorImage2.svg") 4 3, auto;
+    overflow-x: hidden;
 
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: start;
+}
 
-    padding-bottom: 40px;
-    text-align: center;
+body::before {
+  content: "";
+  position: fixed;
+  inset: -16px;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      to top,
+      rgba(227, 134, 255, 0.523) 0%,
+      rgba(0, 0, 0, 0.661) 50%,
+      rgb(41, 11, 35) 100%
+    ),var(--glitch-img, url("images/wallpaper.gif"));
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
 }
 
 header {
-    background-color: black;
+    .headerBG {
+        position: fixed;
+        left: 0;
+        background-color: rgb(8, 8, 15);
+        width: 100%;
+        height: 80px;
+        z-index: 90;
+    }
+
     width: 100%;
-    height: 53px;
-    margin-bottom: 30px;
+    height: 100px;
+
+    button {
+        position: fixed;
+        right: 50px;
+        top: 20px;
+        width: 50px;
+        height: 50px;
+        color: white;
+        font-size: 35px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgb(255, 94, 242);
+        background-color: rgba(17, 17, 24, 0.95);
+        z-index: 100;
+    }
+}
+
+footer {
+    background-color: rgb(8, 8, 15);
+    width: 100%;
+    height: 90px;
+    margin-top: 20px;
+    text-align:start;
+    padding: 10px;
+    color: white;
 }
 
 .main-bio {
     display: flex;
-    flex-direction: column;
-    background-color: rgba(249, 240, 240, 0.95);
+    flex-direction:row;
+    gap: 6px;
+    background-color: rgba(17, 17, 24, 0.95);
+    border: 2px solid rgb(255, 94, 242);
     width: 100%;
     max-width: 520px; 
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
-    border-radius: 25px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     padding: 20px;
 
     .main-icon {
+        color: rgb(255, 94, 242);
         display: flex;
         align-items: center;
         gap: 20px;
@@ -66,9 +111,10 @@ header {
         img {
             width: 100px;
             height: 100px;
-            border-radius: 20px;
+            filter: grayscale(100%);
+            border-radius: 5px;
             object-fit: cover;
-            transition: transform 0.3s ease;
+            transition: transform 0.05s linear;
             flex-shrink: 0;
 
             &:hover {
@@ -85,7 +131,7 @@ header {
 
     .buttons-list {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         flex-wrap: wrap;
         gap: 12px;
         margin-top: 15px;
@@ -104,7 +150,7 @@ header {
             a {
                 font-family: 'Dosis', sans-serif;
                 text-decoration: none;
-                color: #000;
+                color: rgb(255, 94, 242);
                 font-weight: 600;
 
                 &:hover {
@@ -118,13 +164,15 @@ header {
 .informations {
     display: flex;
     flex-direction: column;
-    background-color: rgba(249, 240, 240, 0.95);
-    width: 100%; 
+    background-color: rgba(17, 17, 24, 0.95);
+    color: rgb(255, 94, 242);
+    border: 2px solid rgb(255, 94, 242);
+
+    width: 150%; 
     max-width: 520px; 
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
-    border-radius: 25px;
+
     margin-bottom: 25px;
     padding: 20px;
 
@@ -133,6 +181,10 @@ header {
         font-size: 1.8rem;
         font-weight: bold;
         margin-bottom: 10px;
+        
+        label::first-letter{
+            color: rgb(167, 255, 212);
+        }
     }
 
     .message {
@@ -161,16 +213,64 @@ header {
     }
 }
 
+.download-panel, .download-panel2 {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(17, 17, 24, 0.95);
+    color: rgb(255, 94, 242);
+    border: 2px solid rgb(255, 94, 242);
+
+    width: 100%;
+    max-width: 700px;
+    max-height: 600px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    margin-bottom: 25px;
+    padding: 25px;
+
+    align-items: center;
+    text-align: center;
+
+    gap: 10px;
+
+    scrollbar-width: auto;
+    overflow-y: scroll;
+    overflow-x: hidden;
+
+    .TopBar{
+        font-size: 30px;
+    }
+
+    .projectBG{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 300px;
+        height: 90px;
+        background-color: rgb(21, 17, 27);
+        border: 2px solid rgb(255, 94, 242);
+    }
+
+    button{
+        height: 50px;
+        background-color: rgb(172, 67, 163);
+        color: white;
+    }
+}
+
 h2 {
     font-weight: 800;
     margin-bottom: 15px;
     font-size: 2rem;
 
-    color: white;
+    color: rgb(255, 94, 242);
 }
 
 #loading{
-    background-color: white;
+    background-color: rgba(17, 17, 24, 0.95);
+    color: rgb(255, 94, 242);
+
     width: 100%;
     height: 100vh;
     z-index: 9999;
@@ -197,10 +297,30 @@ main{
     display: none;
 }
 
+#IDK{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
 #loading.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none; 
+}
+
+@media (max-width: 800px) {
+    #IDK {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .informations,
+    .download-panel {
+        max-width: 520px;
+        width: 100%;
+    }
 }
 
 @media (max-width: 560px) {
@@ -211,5 +331,9 @@ main{
 
     .main-bio .main-icon label {
         font-size: 1.8rem;
+    }
+
+    .download-panel .projectBG {
+        width: 100%;
     }
 }
